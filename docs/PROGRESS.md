@@ -31,6 +31,15 @@
 - The database integration test explicitly points `SHOPLEDGER_SQLITE_FILE` at a temporary file under the OS temp directory. No app server was started and the existing local database, customer rows, and cookie contents were not read or modified by this pass.
 - Root history sanitation, final staged-file review, remote verification, and push are separate pre-publication steps and are not claimed complete in this entry.
 
+## Initial sanitized publication — 2026-12-14
+
+- Rewrote the single unpublished local root commit with the reviewed project tree and GitHub-provided no-reply author identity. The sanitized root commit is `288f423d01b505a4063e91c92332b2cf72ae048a`.
+- Published branch `main` to the user-specified `origin` with a normal push after confirming the remote had no refs. GitHub's public API then confirmed that `main` pointed to the same commit and that the public tree contained 39 files, including `AGENTS.md`.
+- The committed tree was checked for the old authentication defaults, common credential/key markers, email/phone/GSTIN-shaped values, local database/cookie paths, screenshots, analysis archives, dependencies, and environment files. No matches or sensitive paths were found by those checks. These are targeted checks, not a guarantee against every possible secret format.
+- `cmd /c npm test` on the published root commit passed **24 tests, 0 failed**. `node --check` passed on all **7 changed JavaScript files**.
+- The final Git worktree was clean and `main` tracked `origin/main`. No app server was started; tests used a temporary SQLite database. Existing local records and cookie contents were not read or modified.
+- No live deployment, competition-specific workshop activation, public social post, or Codex activation entitlement was verified in this milestone.
+
 ## Step 2 Ticket 1 — characterization tests (2026-12-13)
 
 ### Completed work
