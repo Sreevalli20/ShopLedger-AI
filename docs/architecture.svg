@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040" role="img" aria-labelledby="title desc">
+  <title id="title">ShopLedger verified architecture</title>
+  <desc id="desc">Verified ShopLedger modules and data flow. The highlighted path traces checkout pricing, order persistence, invoice rendering, and GST reconciliation for Ticket 1.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#64748b"/></marker>
+    <marker id="arrow-focus" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#b45309"/></marker>
+    <style>
+      text{font-family:Segoe UI,Arial,sans-serif;fill:#172033}.title{font-size:27px;font-weight:700}.sub{font-size:14px;fill:#475569}.section{font-size:14px;font-weight:700;letter-spacing:.7px;fill:#475569}.node{fill:#fff;stroke:#94a3b8;stroke-width:1.5;rx:9}.focus{fill:#fff7ed;stroke:#d97706;stroke-width:2}.store{fill:#f1f5f9;stroke:#64748b;stroke-width:1.5;rx:9}.label{font-size:14px;font-weight:650}.small{font-size:12px;fill:#475569}.tiny{font-size:11px;fill:#475569}.link{fill:none;stroke:#64748b;stroke-width:1.8;marker-end:url(#arrow)}.focuslink{fill:none;stroke:#b45309;stroke-width:2.6;marker-end:url(#arrow-focus)}.dash{stroke-dasharray:6 5}.tag{font-size:11px;font-weight:700;fill:#92400e}.note{font-size:13px;fill:#334155}
+    </style>
+  </defs>
+  <rect width="1440" height="1040" fill="#f8fafc"/>
+  <text x="36" y="44" class="title">ShopLedger — verified architecture</text>
+  <text x="36" y="69" class="sub">Ticket 1: Invoice &amp; GST mismatch · Module names checked against imports, requires, routes and project files</text>
+
+  <text x="36" y="111" class="section">BROWSER CLIENT</text>
+  <rect x="36" y="126" width="310" height="100" class="node"/>
+  <text x="54" y="154" class="label">Vanilla frontend</text>
+  <text x="54" y="178" class="small">public/index.html · public/js/app.js</text>
+  <text x="54" y="198" class="small">public/css/style.css</text>
+
+  <text x="400" y="111" class="section">HTTP SERVER</text>
+  <rect x="400" y="126" width="300" height="100" class="node"/>
+  <text x="420" y="154" class="label">server.js · Express</text>
+  <text x="420" y="178" class="small">Static files · middleware · auth · rate limits</text>
+  <text x="420" y="198" class="small">Mounts routes and serves protected invoice</text>
+  <path d="M346 175 H396" class="link"/>
+
+  <text x="755" y="111" class="section">HTTP ROUTES</text>
+  <rect x="755" y="126" width="310" height="100" class="focus"/>
+  <text x="775" y="153" class="label">routes/orders.js</text>
+  <text x="775" y="176" class="small">POST /api/orders · GET order history</text>
+  <text x="775" y="198" class="small">Creates validated server-priced orders</text>
+  <path d="M700 175 H751" class="focuslink"/>
+
+  <rect x="1100" y="126" width="300" height="100" class="focus"/>
+  <text x="1120" y="153" class="label">routes/reports.js</text>
+  <text x="1120" y="176" class="small">POST /api/pricing/preview</text>
+  <text x="1120" y="198" class="small">GET /api/reports/gst-reconciliation</text>
+  <path d="M1065 175 H1096" class="focuslink"/>
+
+  <text x="36" y="273" class="section">TICKET 1 CALCULATION AND INVOICE PATH</text>
+  <rect x="36" y="292" width="260" height="108" class="focus"/>
+  <text x="56" y="321" class="label">routes/orders.js</text>
+  <text x="56" y="345" class="small">Resolves product IDs to server records</text>
+  <text x="56" y="366" class="small">Validates stock, qty, coupon, Khata</text>
+  <text x="56" y="386" class="small">Calls pricing.computeTotals()</text>
+
+  <rect x="350" y="292" width="270" height="108" class="focus"/>
+  <text x="370" y="321" class="label">lib/pricing.js</text>
+  <text x="370" y="345" class="small">Subtotal · discount · taxable basis</text>
+  <text x="370" y="366" class="small">Line GST · total · CGST / SGST split</text>
+  <text x="370" y="386" class="small">Returns lines + invoice totals</text>
+  <path d="M296 346 H346" class="focuslink"/>
+
+  <rect x="675" y="292" width="240" height="108" class="node"/>
+  <text x="695" y="321" class="label">lib/tax.js</text>
+  <text x="695" y="345" class="small">Rate from gstRate, HSN slab,</text>
+  <text x="695" y="366" class="small">or configured default</text>
+  <text x="695" y="386" class="small">Splits total into CGST + SGST</text>
+  <path d="M620 346 H671" class="focuslink"/>
+
+  <rect x="970" y="292" width="200" height="108" class="node"/>
+  <text x="990" y="321" class="label">lib/coupons.js</text>
+  <text x="990" y="345" class="small">Normalize, validate,</text>
+  <text x="990" y="366" class="small">calculate discounts</text>
+  <path d="M620 369 H944 V350 H966" class="link"/>
+
+  <rect x="1220" y="292" width="180" height="108" class="node"/>
+  <text x="1240" y="321" class="label">lib/money.js</text>
+  <text x="1240" y="345" class="small">Paise conversion,</text>
+  <text x="1240" y="366" class="small">rounding and arithmetic</text>
+  <path d="M620 386 H1194 V370 H1216" class="link"/>
+
+  <rect x="36" y="450" width="260" height="104" class="focus"/>
+  <text x="56" y="479" class="label">lib/orders.js</text>
+  <text x="56" y="503" class="small">Builds stored order snapshot</text>
+  <text x="56" y="525" class="small">Uses dates, inventory and ledger</text>
+
+  <rect x="350" y="450" width="270" height="104" class="store"/>
+  <text x="370" y="479" class="label">lib/store.js → lib/db.js</text>
+  <text x="370" y="503" class="small">Transaction wrapper and SQLite</text>
+  <text x="370" y="525" class="small">data/shopledger.db · paise columns</text>
+  <path d="M296 502 H346" class="focuslink"/>
+  <path d="M296 530 H320 V610 H346" class="link dash"/>
+
+  <rect x="675" y="450" width="240" height="104" class="focus"/>
+  <text x="695" y="479" class="label">lib/invoice.js</text>
+  <text x="695" y="503" class="small">computeInvoiceFigures() delegates</text>
+  <text x="695" y="525" class="small">to pricing; render() builds HTML</text>
+  <path d="M620 335 H645 V470 H671" class="focuslink"/>
+
+  <rect x="970" y="450" width="200" height="104" class="focus"/>
+  <text x="990" y="479" class="label">server.js</text>
+  <text x="990" y="503" class="small">GET /orders/:id/invoice</text>
+  <text x="990" y="525" class="small">Loads order then calls render()</text>
+  <path d="M915 502 H966" class="focuslink"/>
+
+  <rect x="1220" y="450" width="180" height="104" class="node"/>
+  <text x="1240" y="479" class="label">Printable HTML</text>
+  <text x="1240" y="503" class="small">GST invoice</text>
+  <text x="1240" y="525" class="small">Opened from Order History</text>
+  <path d="M1170 502 H1216" class="focuslink"/>
+
+  <text x="36" y="604" class="section">RECONCILIATION AND SUPPORTING DOMAIN MODULES</text>
+  <rect x="36" y="622" width="260" height="100" class="focus"/>
+  <text x="56" y="651" class="label">lib/reports.js</text>
+  <text x="56" y="675" class="small">Recomputes invoice totals from order items</text>
+  <text x="56" y="697" class="small">Compares with stored order tax and total</text>
+  <path d="M296 670 H320 V570 H795 V558" class="focuslink"/>
+  <path d="M296 698 H340 V430 H485 V404" class="focuslink"/>
+
+  <rect x="350" y="622" width="270" height="100" class="node"/>
+  <text x="370" y="651" class="label">lib/inventory.js · lib/ledger.js</text>
+  <text x="370" y="675" class="small">Stock checks/reservation/release</text>
+  <text x="370" y="697" class="small">Khata charges, settlement and reversal</text>
+  <path d="M296 513 H328 V645 H346" class="link"/>
+
+  <rect x="675" y="622" width="240" height="100" class="node"/>
+  <text x="695" y="651" class="label">lib/auth.js · config.js</text>
+  <text x="695" y="675" class="small">Roles/tokens and shop, tax,</text>
+  <text x="695" y="697" class="small">coupon and inventory settings</text>
+
+  <rect x="970" y="622" width="200" height="100" class="node"/>
+  <text x="990" y="651" class="label">Other routes</text>
+  <text x="990" y="675" class="small">products · customers</text>
+  <text x="990" y="697" class="small">inventory · auth · ai</text>
+
+  <rect x="1220" y="622" width="180" height="100" class="store"/>
+  <text x="1240" y="651" class="label">Other libraries</text>
+  <text x="1240" y="675" class="small">dates · reports</text>
+  <text x="1240" y="697" class="small">migration script</text>
+
+  <rect x="36" y="775" width="1364" height="220" fill="#fff" stroke="#cbd5e1" rx="10"/>
+  <text x="58" y="808" class="section">TICKET 1 — VERIFIED CODE FINDINGS (STATIC INSPECTION)</text>
+  <text x="58" y="842" class="note">• Checkout and invoice figure calculations both call lib/pricing.js with the stored item snapshot and coupon.</text>
+  <text x="58" y="870" class="note">• Pricing line objects contain id, name, hsn, gstPercent, gross, discount, taxable, tax and net.</text>
+  <text x="58" y="898" class="note">• lib/invoice.js enriches pricing lines from the stored item snapshot with the sku, qty and unit price used by the template.</text>
+  <text x="58" y="926" class="note">• lib/invoice.js imports config for shop details; empty or malformed invoice input returns an Invoice unavailable document.</text>
+  <text x="58" y="954" class="note">• Invoice figures continue to use lib/pricing.js; no numeric GST difference from checkout was established.</text>
+  <text x="58" y="981" class="tiny">Arrows show verified code dependencies, not runtime observation. Tests and app were not run during this mapping step.</text>
+</svg>

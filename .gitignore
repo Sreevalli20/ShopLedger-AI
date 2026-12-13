@@ -1,0 +1,76 @@
+# Dependencies
+node_modules/
+
+# Environment and credentials
+.env
+.env.*
+*.env
+!.env.example
+.npmrc
+.netrc
+.pypirc
+.git-credentials
+.aws/
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+credentials
+credentials.*
+*.credential
+*.credentials
+*.secret
+*.secrets
+api_key
+api_key.*
+api-key
+api-key.*
+secrets/
+cookies*.txt
+cookies.*
+*.cookie
+**/Cookies
+**/Cookies-*
+
+# Local business/customer data and SQLite files
+/data/
+/exports/
+/customer-data/
+/customer_data/
+*.db
+*.db-wal
+*.db-shm
+*.db-journal
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal
+
+# Temporary, editor, and log files
+*.tmp
+*.temp
+*.log
+*.pid
+*.swp
+*.swo
+*~
+tmp/
+temp/
+coverage/
+dist/
+build/
+nul
+
+# Backups and local-only evidence not cleared for publication
+/analysis/
+/docs/competition/screenshots/
+_capture.cjs
+
+# Existing generic ignores
+.DS_Store
+*.bak
